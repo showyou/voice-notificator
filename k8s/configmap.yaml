@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: browser-tts-config
+  namespace: default
+data:
+  VOICEVOX_API_URL: "http://voicevox-service:50021"
+  BACKEND_HOST: "0.0.0.0"
+  BACKEND_PORT: "8000"
+  VITE_BACKEND_WS_URL: "ws://192.168.111.160:30800/ws"
+  VITE_BACKEND_API_URL: "http://192.168.111.160:30800"

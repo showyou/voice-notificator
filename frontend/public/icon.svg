@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" rx="64" fill="#1a1a2e"/>
+
+  <!-- Bus body -->
+  <rect x="96" y="180" width="320" height="180" rx="20" fill="#e94560"/>
+
+  <!-- Windows -->
+  <rect x="120" y="200" width="60" height="60" rx="8" fill="#ffffff" opacity="0.9"/>
+  <rect x="200" y="200" width="60" height="60" rx="8" fill="#ffffff" opacity="0.9"/>
+  <rect x="280" y="200" width="60" height="60" rx="8" fill="#ffffff" opacity="0.9"/>
+  <rect x="360" y="200" width="40" height="60" rx="8" fill="#16213e"/>
+
+  <!-- Wheels -->
+  <circle cx="160" cy="360" r="40" fill="#16213e"/>
+  <circle cx="160" cy="360" r="20" fill="#444"/>
+  <circle cx="352" cy="360" r="40" fill="#16213e"/>
+  <circle cx="352" cy="360" r="20" fill="#444"/>
+
+  <!-- Headlight -->
+  <rect x="390" y="300" width="26" height="30" rx="5" fill="#ffd700"/>
+
+  <!-- Guide character hint (microphone) -->
+  <circle cx="256" cy="120" r="30" fill="#e94560"/>
+  <rect x="250" y="140" width="12" height="30" fill="#e94560"/>
+  <path d="M240 170 L256 190 L272 170" fill="none" stroke="#e94560" stroke-width="8" stroke-linecap="round"/>
+</svg>

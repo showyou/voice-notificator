@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: voicevox
+  namespace: default
+  labels:
+    app: browser-tts
+    component: voicevox
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: browser-tts
+      component: voicevox
+  template:
+    metadata:
+      labels:
+        app: browser-tts
+        component: voicevox
+    spec:
+      containers:
+      - name: voicevox
+        image: docker.io/voicevox/voicevox_engine:cpu-ubuntu20.04-latest
+        ports:
+        - containerPort: 50021
+          name: http
+        livenessProbe:
+          tcpSocket:
+            port: 50021
+          initialDelaySeconds: 60
+          periodSeconds: 30
+          timeoutSeconds: 5
+          failureThreshold: 6
+        readinessProbe:
+          tcpSocket:
+            port: 50021
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+          failureThreshold: 3
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "500m"
+          limits:
+            memory: "4Gi"
+            cpu: "2000m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: voicevox-service
+  namespace: default
+  labels:
+    app: browser-tts
+    component: voicevox
+spec:
+  type: ClusterIP
+  selector:
+    app: browser-tts
+    component: voicevox
+  ports:
+  - port: 50021
+    targetPort: 50021
+    protocol: TCP
+    name: http
